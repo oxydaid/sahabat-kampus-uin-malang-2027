@@ -16,7 +16,7 @@ const LINKS = [
   {
     title: "Gabung Grup WhatsApp",
     description: "Khusus peserta yang lolos",
-    href: "#",
+    href: "https://chat.whatsapp.com/Li3lIH6CPm1DsobDgVvOz4",
     icon: MessageCircle,
   },
 ];
