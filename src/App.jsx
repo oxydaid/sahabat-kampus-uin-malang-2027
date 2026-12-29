@@ -1,14 +1,16 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight, FileText, MessageCircle, PartyPopper } from "lucide-react";
 
 import uinLogo from "../Assests/uin.png";
 import humasLogo from "../Assests/humas.png";
+import Peserta from "./Peserta.jsx";
 
-// GANTI href "#" dengan link Google Drive PDF dan link undangan grup WhatsApp
+// GANTI href "#" grup WhatsApp dengan link undangan
 const LINKS = [
   {
     title: "Daftar Peserta Lolos",
-    description: "Buka pengumuman (PDF)",
-    href: "#",
+    description: "Buka pengumuman",
+    href: "#/peserta",
     icon: FileText,
   },
   {
@@ -32,6 +34,18 @@ const BIDANG = [
 ];
 
 export default function App() {
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const onChange = () => {
+      setHash(window.location.hash);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+
+  if (hash === "#/peserta") return <Peserta />;
+
   return (
     <>
       <div className="confetti" aria-hidden="true">
@@ -69,7 +83,11 @@ export default function App() {
           </p>
           <nav aria-label="Tautan pengumuman">
             {LINKS.map(({ title, description, href, icon: Icon }) => (
-              <a key={title} href={href} target="_blank" rel="noopener noreferrer">
+              <a
+                key={title}
+                href={href}
+                {...(!href.startsWith("#/") && { target: "_blank", rel: "noopener noreferrer" })}
+              >
                 <Icon className="icon" aria-hidden="true" />
                 <span className="text">
                   <b>{title}</b>
